@@ -7,6 +7,7 @@ public class PlayerInteractions : MonoBehaviour
     public Transform pickUpPlace;
     public Transform dropPoint;
     public bool canPickUp;
+    public GameObject itemInHand;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,12 +26,17 @@ public class PlayerInteractions : MonoBehaviour
 
         }
 
+        if (canPickUp==false && Input.GetKeyDown(KeyCode.Mouse0) && hit.transform.tag == "Placement")
+        {
+            GetItemType(hit);
+        }
+
         if (canPickUp == false && Input.GetKeyDown(KeyCode.Q))
         {
             print("bleh");
-            hit.transform.parent = null;
-            hit.transform.position = dropPoint.position;
-            hit.rigidbody.useGravity = true;
+            itemInHand.transform.parent = null;
+            itemInHand.transform.position = dropPoint.position;
+            itemInHand.GetComponent<Rigidbody>().useGravity = true;
             canPickUp = true;
         }
 
@@ -44,8 +50,27 @@ public class PlayerInteractions : MonoBehaviour
             item.transform.parent = pickUpPlace;
             item.rigidbody.useGravity = false;
             canPickUp = false;
+            itemInHand = item.transform.gameObject;
         }
 
         
+    }
+
+    public void GetItemType(RaycastHit place)
+    {
+        LayerMask HeldItem;
+        HeldItem = itemInHand.layer;
+
+        if(HeldItem == place.transform.gameObject.layer)
+        {
+            itemInHand.transform.parent = null;
+            itemInHand.transform.position = place.transform.position;
+            itemInHand.GetComponent<Rigidbody>().useGravity = true;
+            canPickUp = true;
+        }
+        else
+        {
+            print("nuh uh");
+        }
     }
 }
