@@ -40,6 +40,16 @@ public class SkillTreeInteractions : MonoBehaviour
         button.interactable = false;
     }
 
+    public void ReachIncrease()
+    {
+
+    }
+
+    public void CarryCapacityIncrease()
+    {
+
+    }
+
     public void ShowNeighbors(GameObject[] connections)
     {
         int i = 0;

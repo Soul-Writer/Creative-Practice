@@ -672,6 +672,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &559702587
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 559702589}
+  - component: {fileID: 559702588}
+  m_Layer: 0
+  m_Name: Player Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &559702588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 559702587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc0906e3d5926ac45814fbc73f2913af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
+  carryPacity: 3
+  reach: 100
+  speed: 5
+  pMove: {fileID: 2077994964}
+  Pinteract: {fileID: 2077994965}
+--- !u!4 &559702589
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 559702587}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 853.59735, y: -0, z: 1136.3243}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &583412017
 GameObject:
   m_ObjectHideFlags: 0
@@ -1042,7 +1091,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &965644292
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2576,6 +2625,7 @@ GameObject:
   - component: {fileID: 1825710214}
   - component: {fileID: 1825710213}
   - component: {fileID: 1825710212}
+  - component: {fileID: 1825710215}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -2659,13 +2709,13 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1816817985}
-        m_TargetAssemblyTypeName: SkillTreeInteractions, Assembly-CSharp
-        m_MethodName: 
+      - m_Target: {fileID: 1825710215}
+        m_TargetAssemblyTypeName: Skill, Assembly-CSharp
+        m_MethodName: TurnOnNeighbours
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -2709,6 +2759,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1825710210}
   m_CullTransparentMesh: 1
+--- !u!114 &1825710215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1825710210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53343469a89adca42b2761a2a0301e76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skill
+  Connections:
+  - {fileID: 1358743879}
+  - {fileID: 1708258603}
+  skillName: 
+  skillDescription: 
+  tree: {fileID: 0}
 --- !u!1 &1972250019
 GameObject:
   m_ObjectHideFlags: 0
@@ -3062,6 +3130,9 @@ MonoBehaviour:
   dropPoint: {fileID: 1316849087}
   canPickUp: 0
   itemInHand: {fileID: 0}
+  itemsHeld: []
+  carryCapacity: 3
+  carryCurrent: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3079,3 +3150,4 @@ SceneRoots:
   - {fileID: 1809364241}
   - {fileID: 325639234}
   - {fileID: 1816817987}
+  - {fileID: 559702589}

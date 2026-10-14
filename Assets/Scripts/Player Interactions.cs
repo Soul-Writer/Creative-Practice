@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerInteractions : MonoBehaviour
@@ -5,12 +7,18 @@ public class PlayerInteractions : MonoBehaviour
     public Camera cam;
     public float range;
     public Transform pickUpPlace;
+    public Vector3 PickUpBase;
     public Transform dropPoint;
     public bool canPickUp;
     public GameObject itemInHand;
+    public List<GameObject> itemsHeld;
+    public int carryCapacity;
+    public int carryCurrent;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        PickUpBase = pickUpPlace.position;
+        carryCurrent = 0;
         canPickUp = true;
     }
 
@@ -26,7 +34,7 @@ public class PlayerInteractions : MonoBehaviour
 
         }
 
-        if (canPickUp==false && Input.GetKeyDown(KeyCode.Mouse0) && hit.transform.tag == "Placement")
+        if (itemInHand!= null && Input.GetKeyDown(KeyCode.Mouse0) && hit.transform.tag == "Placement")
         {
             GetItemType(hit);
         }
@@ -46,14 +54,28 @@ public class PlayerInteractions : MonoBehaviour
     {
         if (item.rigidbody && item.transform.tag == "pickup" && canPickUp == true)
         {
+            carryCurrent += 1;
             item.transform.position = pickUpPlace.position;
-            item.transform.parent = pickUpPlace;
+            item.transform.parent = this.transform;
             item.rigidbody.useGravity = false;
-            canPickUp = false;
             itemInHand = item.transform.gameObject;
+            MoveHandPlace(item.transform.localScale.y);
+            itemsHeld.Add(item.transform.gameObject);
+            item.transform.GetComponent<Collider>().enabled = false;
+            if(carryCurrent == carryCapacity)
+            {
+                canPickUp = false;
+            }
         }
 
         
+    }
+
+    public void MoveHandPlace(float direction)
+    {
+        float newY = pickUpPlace.position.y + direction;
+        Vector3 newPos = new Vector3(pickUpPlace.position.x, newY, pickUpPlace.position.z);
+        pickUpPlace.transform.position = newPos;
     }
 
     public void GetItemType(RaycastHit place)
@@ -65,8 +87,24 @@ public class PlayerInteractions : MonoBehaviour
         {
             itemInHand.transform.parent = null;
             itemInHand.transform.position = place.transform.position;
+            itemInHand.transform.GetComponent<Collider>().enabled = true;
             itemInHand.GetComponent<Rigidbody>().useGravity = true;
             canPickUp = true;
+            MoveHandPlace(-place.transform.localScale.y);
+            carryCurrent -= 1;
+
+
+
+            if (carryCurrent >= 0)
+            {
+                itemInHand = itemsHeld[carryCurrent - 1];
+            }
+            if (carryCurrent < 0)
+            {
+                pickUpPlace.position = PickUpBase;
+                carryCurrent = 0;
+                itemInHand = null;
+            }
         }
         else
         {
