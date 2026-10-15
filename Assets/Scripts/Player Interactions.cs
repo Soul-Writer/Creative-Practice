@@ -7,7 +7,7 @@ public class PlayerInteractions : MonoBehaviour
     public Camera cam;
     public float range;
     public Transform pickUpPlace;
-    public Vector3 PickUpBase;
+    public Transform PickUpBase;
     public Transform dropPoint;
     public bool canPickUp;
     public GameObject itemInHand;
@@ -17,7 +17,7 @@ public class PlayerInteractions : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        PickUpBase = pickUpPlace.position;
+        PickUpBase.position = pickUpPlace.position;
         carryCurrent = 0;
         canPickUp = true;
     }
@@ -28,7 +28,7 @@ public class PlayerInteractions : MonoBehaviour
         Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, range) && Input.GetKeyDown(KeyCode.Mouse0))
+        if (Physics.Raycast(ray, out hit, range) && Input.GetKeyDown(KeyCode.Mouse0) && hit.transform.tag!= "Placement")
         {
             interactions(hit);
 
@@ -54,6 +54,7 @@ public class PlayerInteractions : MonoBehaviour
     {
         if (item.rigidbody && item.transform.tag == "pickup" && canPickUp == true)
         {
+
             carryCurrent += 1;
             item.transform.position = pickUpPlace.position;
             item.transform.parent = this.transform;
@@ -90,19 +91,19 @@ public class PlayerInteractions : MonoBehaviour
             itemInHand.transform.GetComponent<Collider>().enabled = true;
             itemInHand.GetComponent<Rigidbody>().useGravity = true;
             canPickUp = true;
-            MoveHandPlace(-place.transform.localScale.y);
-            carryCurrent -= 1;
-
-
-
-            if (carryCurrent >= 0)
+            if ((carryCurrent-1) > 0)
             {
+                itemsHeld.Remove(itemInHand);
+                carryCurrent -= 1;
                 itemInHand = itemsHeld[carryCurrent - 1];
+
+                MoveHandPlace(-place.transform.localScale.y);
             }
-            if (carryCurrent < 0)
+            else if ((carryCurrent-1) <= 0)
             {
-                pickUpPlace.position = PickUpBase;
+                itemsHeld.Remove(itemInHand);
                 carryCurrent = 0;
+                pickUpPlace.position = PickUpBase.position;
                 itemInHand = null;
             }
         }
