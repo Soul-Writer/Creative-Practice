@@ -14,6 +14,10 @@ public class PlayerInteractions : MonoBehaviour
     public List<GameObject> itemsHeld;
     public int carryCapacity;
     public int carryCurrent;
+    public int Money;
+
+    public int APrice;
+    public int BPrice;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -91,6 +95,7 @@ public class PlayerInteractions : MonoBehaviour
             itemInHand.transform.GetComponent<Collider>().enabled = true;
             itemInHand.GetComponent<Rigidbody>().useGravity = true;
             canPickUp = true;
+            TransactionAmount();
             if ((carryCurrent-1) > 0)
             {
                 itemsHeld.Remove(itemInHand);
@@ -112,4 +117,18 @@ public class PlayerInteractions : MonoBehaviour
             print("nuh uh");
         }
     }
+
+    public void TransactionAmount()
+    {
+        switch (itemInHand.layer.ToString())
+        {
+            case "item A":
+                break;
+
+            case "item B":
+                break;
+        }
+    }
+
+
 }
