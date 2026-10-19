@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class PlayerInteractions : MonoBehaviour
@@ -14,7 +15,9 @@ public class PlayerInteractions : MonoBehaviour
     public List<GameObject> itemsHeld;
     public int carryCapacity;
     public int carryCurrent;
-    public int Money;
+    public float Money;
+
+    public TMP_Text bank;
 
     public int APrice;
     public int BPrice;
@@ -62,7 +65,10 @@ public class PlayerInteractions : MonoBehaviour
             carryCurrent += 1;
             item.transform.position = pickUpPlace.position;
             item.transform.parent = this.transform;
+            item.transform.rotation = this.transform.rotation;
             item.rigidbody.useGravity = false;
+            item.rigidbody.angularVelocity = new Vector3(0, 0, 0);
+            item.rigidbody.linearVelocity = new Vector3(0, 0, 0);
             itemInHand = item.transform.gameObject;
             MoveHandPlace(item.transform.localScale.y);
             itemsHeld.Add(item.transform.gameObject);
@@ -85,17 +91,19 @@ public class PlayerInteractions : MonoBehaviour
 
     public void GetItemType(RaycastHit place)
     {
+        Box box = itemInHand.GetComponent<Box>();
         LayerMask HeldItem;
         HeldItem = itemInHand.layer;
 
         if(HeldItem == place.transform.gameObject.layer)
         {
+            box.addMoney(this);
             itemInHand.transform.parent = null;
             itemInHand.transform.position = place.transform.position;
             itemInHand.transform.GetComponent<Collider>().enabled = true;
             itemInHand.GetComponent<Rigidbody>().useGravity = true;
             canPickUp = true;
-            TransactionAmount();
+            AddMoneyToBank();
             if ((carryCurrent-1) > 0)
             {
                 itemsHeld.Remove(itemInHand);
@@ -118,17 +126,12 @@ public class PlayerInteractions : MonoBehaviour
         }
     }
 
-    public void TransactionAmount()
+    public void AddMoneyToBank()
     {
-        switch (itemInHand.layer.ToString())
-        {
-            case "item A":
-                break;
-
-            case "item B":
-                break;
-        }
+        bank.text = Money.ToString();
     }
+
+
 
 
 }

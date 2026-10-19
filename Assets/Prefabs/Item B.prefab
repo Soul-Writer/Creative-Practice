@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8334659409841489133}
   - component: {fileID: 2312776308544562438}
   - component: {fileID: 3275289912230546685}
+  - component: {fileID: 8505046123182069505}
   m_Layer: 7
   m_Name: Item B
   m_TagString: pickup
@@ -28,7 +29,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7075817856273719721}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.23963353, y: 0.15594676, z: -0.03903035, w: 0.9574618}
+  m_LocalRotation: {x: 0.23963612, y: 0.15594949, z: -0.039031506, w: 0.95746064}
   m_LocalPosition: {x: 3.67, y: 1.02975, z: 0.58}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
@@ -140,3 +141,16 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &8505046123182069505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7075817856273719721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05cb7e1892381e74bba051e175b574a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Box
+  money: 3
