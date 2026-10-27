@@ -3448,11 +3448,11 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1589458634}
         m_TargetAssemblyTypeName: Skill, Assembly-CSharp
-        m_MethodName: TurnOnNeighbours
-        m_Mode: 1
+        m_MethodName: WaitIncrease
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 1589458635}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.UI.Button, UnityEngine.UI
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -5219,11 +5219,11 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1939557610}
         m_TargetAssemblyTypeName: Skill, Assembly-CSharp
-        m_MethodName: TurnOnNeighbours
-        m_Mode: 1
+        m_MethodName: CarryIncrease
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 1939557611}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.UI.Button, UnityEngine.UI
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
