@@ -874,6 +874,7 @@ GameObject:
   m_Component:
   - component: {fileID: 559702589}
   - component: {fileID: 559702588}
+  - component: {fileID: 559702590}
   m_Layer: 0
   m_Name: Player Manager
   m_TagString: Untagged
@@ -906,6 +907,7 @@ MonoBehaviour:
   SS: {fileID: 0}
   CS: {fileID: 0}
   WS: {fileID: 0}
+  DBI: {fileID: 559702590}
 --- !u!4 &559702589
 Transform:
   m_ObjectHideFlags: 0
@@ -921,6 +923,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &559702590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 559702587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 390ac9350fe37e643a1a684f704e411e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SQLiteInteractions
+  PM: {fileID: 559702588}
 --- !u!1 &583412017
 GameObject:
   m_ObjectHideFlags: 0

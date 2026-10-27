@@ -15,10 +15,12 @@ public class PlayerManager : MonoBehaviour
     public Skill SS;
     public Skill CS;
     public Skill WS;
+    public SQLiteInteractions DBI;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
+    void Start()
     {
-        pMove.speed = speed;
+
+        pMove.speed = DBI.speedTest();
         Pinteract.range = reach;
         Pinteract.carryCapacity = carryPacity;
         BSpawn.timeBetweenItems = waitTime;
@@ -39,8 +41,8 @@ public class PlayerManager : MonoBehaviour
         reach = Pinteract.range;
         carryPacity = Pinteract.carryCapacity;
         waitTime = BSpawn.timeBetweenItems;
-        waitLevel = WS.level;
-        carryLevel = CS.level;
-        speedLevel = SS.level;
+        //waitLevel = WS.level;
+        //carryLevel = CS.level;
+        //speedLevel = SS.level;
     }
 }
