@@ -105,4 +105,15 @@ public class SQLiteInteractions : MonoBehaviour
             print("wtf u doin");
     }
 
+    public void NewPlayer(TMP_InputField text)
+    {
+        string User = text.text;
+        var newplayer = new PlayerData
+        {
+            Name = User
+        };
+
+        PlayerData.Insert(newplayer);
+    }
+
 }

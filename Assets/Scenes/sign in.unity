@@ -1004,7 +1004,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1899288204}
         m_TargetAssemblyTypeName: SQLiteInteractions, Assembly-CSharp
-        m_MethodName: PlayerCheck
+        m_MethodName: NewPlayer
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 572083686}
