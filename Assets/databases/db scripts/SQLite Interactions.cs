@@ -9,6 +9,7 @@ public class SQLiteInteractions : MonoBehaviour
 {
 
     public SQLiteConnection database;
+    public SQLiteConnection PlayerData;
 
     public PlayerManager PM;
 
@@ -19,6 +20,12 @@ public class SQLiteInteractions : MonoBehaviour
 
         database = new SQLiteConnection(path);
         database.CreateTable<Test>();
+
+        var PD = Path.Combine(Application.dataPath, "PlayerData.db");
+        print(PD);
+
+        PlayerData = new SQLiteConnection(PD);
+        PlayerData.CreateTable<PlayerData>();
     }
 
     public void Start()
@@ -33,6 +40,9 @@ public class SQLiteInteractions : MonoBehaviour
         if(database != null)
             database.Close();
         print("WERE DEAD");
+
+        if (PlayerData != null) 
+            PlayerData.Close();
     }
 
     public float speedTest()
@@ -67,15 +77,32 @@ public class SQLiteInteractions : MonoBehaviour
         database.Insert(newguy);
     }
 
-    //public void PlayerCheck(TMP_InputField text)
-    //{
-    //    var check = database.Query<Test>("SELECT * FROM Test WHERE word=?", text.text);
-    //    if (check.ToString() == text.text)
-    //    {
-    //        print("player found!");
-    //    }
-    //    else
-    //        print("WHAT THE HELL ARE YOU SAYING RN??");
-    //}
+    public void NameTest()
+    {
+        PlayerData.Execute("UPDATE PlayerData SET name = ? WHERE ID = 1", "Ya Mum");
+    }
+
+    public void PlayerCheck(TMP_InputField text)
+    {
+        bool isName = false;
+        List<Test> check = database.Query<Test>("SELECT * FROM Test WHERE word=?", text.text);
+        foreach (Test test in check)
+        {
+            if (test.word == text.text)
+            {
+                isName = true;
+                print("THEY EXIST");
+            }
+                
+        }
+
+        if (isName)
+        {
+            print("go ahead guy");
+        }
+
+        else
+            print("wtf u doin");
+    }
 
 }
