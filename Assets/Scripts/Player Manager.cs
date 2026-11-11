@@ -24,9 +24,9 @@ public class PlayerManager : MonoBehaviour
         Pinteract.range = reach;
         Pinteract.carryCapacity = carryPacity;
         BSpawn.timeBetweenItems = waitTime;
-        SS.level = speedLevel;
-        CS.level = carryLevel;
-        WS.level = waitLevel;
+        //SS.level = speedLevel;
+        //CS.level = carryLevel;
+        //WS.level = waitLevel;
     }
 
     // Update is called once per frame

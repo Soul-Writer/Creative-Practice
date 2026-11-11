@@ -264,6 +264,7 @@ MonoBehaviour:
   parcel: {fileID: 7075817856273719721, guid: 4f47db705e239c44db31a7c884c0e5bb, type: 3}
   objecttoLoad: {fileID: 0}
   placeToLoad: {fileID: 1273936565}
+  databases: {fileID: 559702590}
   canSpawn: 0
   timeBetweenItems: 3
   LetterTotal: 10
@@ -936,6 +937,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SQLiteInteractions
   PM: {fileID: 559702588}
+  CUID: 0
+  CUDC: 2
 --- !u!1 &583412017
 GameObject:
   m_ObjectHideFlags: 0

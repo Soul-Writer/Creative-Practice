@@ -10,6 +10,7 @@ public class BoxSpawning : MonoBehaviour
 
     [Header("Assignables")]
     public Transform placeToLoad;
+    public SQLiteInteractions databases;
 
     [Header("variables")]
     public bool canSpawn;
@@ -22,12 +23,18 @@ public class BoxSpawning : MonoBehaviour
     public int boxesToSpawn;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private void Awake()
+    {
+    }
     void Start()
     {
+        ParcelTotal = databases.Parcels();
+        LetterTotal = databases.Letters();
         canSpawn = true;
-        boxesToSpawn = (LetterTotal + ParcelTotal);
         ParcelsToSpawn = ParcelTotal;
         LettersToSpawn = LetterTotal;
+        boxesToSpawn = (LetterTotal + ParcelTotal);
     }
 
     // Update is called once per frame

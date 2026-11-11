@@ -27,3 +27,12 @@ public class PlayerData
     public int WaitLevel { get; set; }
 
 }
+
+public class DayData
+{
+    [PrimaryKey, AutoIncrement]
+
+    public int Day { get; set; }
+    public int LetterNumber { get; set; }
+    public int ParcelNumber { get; set; }
+}

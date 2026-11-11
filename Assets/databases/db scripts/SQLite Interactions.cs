@@ -10,8 +10,11 @@ public class SQLiteInteractions : MonoBehaviour
 
     public SQLiteConnection database;
     public SQLiteConnection PlayerData;
+    public SQLiteConnection DayData;
 
     public PlayerManager PM;
+    public int CUID;
+    public int CUDC;
 
     public void Awake()
     {
@@ -26,6 +29,12 @@ public class SQLiteInteractions : MonoBehaviour
 
         PlayerData = new SQLiteConnection(PD);
         PlayerData.CreateTable<PlayerData>();
+        PlayerData.CreateTable<DayData>();
+
+        var DD = Path.Combine(Application.dataPath, "DayData.db");
+        print (DD);
+        DayData = new SQLiteConnection(DD);
+        DayData.CreateTable<DayData>();
     }
 
     public void Start()
@@ -43,6 +52,9 @@ public class SQLiteInteractions : MonoBehaviour
 
         if (PlayerData != null) 
             PlayerData.Close();
+
+        if (DayData != null) 
+            DayData.Close();
     }
 
     public float speedTest()
@@ -50,6 +62,22 @@ public class SQLiteInteractions : MonoBehaviour
         List<Test> values = database.Query<Test>("SELECT * FROM Test WHERE Id=1");
         float speed = values[0].speed;
         return speed;
+    }
+
+    public int Letters()
+    {
+        int LN;
+        List<DayData> load = PlayerData.Query<DayData>("SELECT * FROM DayData INNER JOIN PlayerData ON DayData.day=PlayerData.DayCount WHERE DayCount = ?", CUDC);
+        LN = load[0].LetterNumber;
+        return LN;
+    }
+    public int Parcels()
+    {
+        int PN;
+        List<DayData> load = PlayerData.Query<DayData>("SELECT * FROM DayData INNER JOIN PlayerData ON DayData.day=PlayerData.DayCount WHERE DayCount = ?", CUDC);
+
+        PN = load[0].ParcelNumber;
+        return PN;
     }
 
     public void SaveSpeed(float speed)
@@ -66,29 +94,25 @@ public class SQLiteInteractions : MonoBehaviour
         database.Insert(newchara);
     }
 
-    public void AddString(TMP_InputField text)
+    public void SignIn(TMP_InputField text)
     {
-        string username = text.text;
-        var newguy = new Test
+        bool inUse = false; 
+        inUse= PlayerCheck(text.text, inUse);
+
+        if(inUse == false)
         {
-            word = username
-        };
 
-        database.Insert(newguy);
+        }
     }
 
-    public void NameTest()
-    {
-        PlayerData.Execute("UPDATE PlayerData SET name = ? WHERE ID = 1", "Ya Mum");
-    }
 
-    public void PlayerCheck(TMP_InputField text)
+    public bool PlayerCheck(string text, bool isreal)
     {
         bool isName = false;
-        List<Test> check = database.Query<Test>("SELECT * FROM Test WHERE word=?", text.text);
-        foreach (Test test in check)
+        List<PlayerData> check = PlayerData.Query<PlayerData>("SELECT * FROM PlayerData WHERE Name=?", text);
+        foreach (PlayerData data in check)
         {
-            if (test.word == text.text)
+            if (data.Name == text)
             {
                 isName = true;
                 print("THEY EXIST");
@@ -98,22 +122,45 @@ public class SQLiteInteractions : MonoBehaviour
 
         if (isName)
         {
+            isreal = true;
             print("go ahead guy");
+            print(isreal);
+            return isreal;
         }
 
         else
-            print("wtf u doin");
+        {
+            isreal = false;
+            print("theres nothing here");
+            print(isreal);
+            return isreal;
+        }
     }
 
     public void NewPlayer(TMP_InputField text)
     {
-        string User = text.text;
-        var newplayer = new PlayerData
-        {
-            Name = User
-        };
+        bool doesntExist;
+        doesntExist = false;
+        doesntExist = PlayerCheck(text.text, doesntExist);
+        print(doesntExist);
 
-        PlayerData.Insert(newplayer);
+        if (doesntExist == false)
+        {
+            string User = text.text;
+            var newplayer = new PlayerData
+            {
+                Name = User,
+                DayCount = 1,
+                Money = 0,
+                CarryCapacity = 1,
+                WaitTime = 3,
+                SpeedLevel = 0,
+                CarryLevel = 0,
+                WaitLevel = 0,
+            };
+            print("adding new player now!!!");
+            //PlayerData.Insert(newplayer);
+        }
     }
 
 }
