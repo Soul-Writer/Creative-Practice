@@ -13,6 +13,8 @@ public class SQLiteInteractions : MonoBehaviour
     public SQLiteConnection DayData;
 
     public PlayerManager PM;
+
+    [Header("Current Player Values")]
     public int CUID;
     public int CUDC;
 
@@ -101,8 +103,15 @@ public class SQLiteInteractions : MonoBehaviour
 
         if(inUse == false)
         {
-
+            List<PlayerData> grab = PlayerData.Query<PlayerData>("SELECT * FROM PlayerData WHERE Name=? ", text);
+            LoadPlayer(grab[0].ID);
         }
+    }
+
+    public void LoadPlayer(int UID)
+    {
+        List<PlayerData> currentPlayer = PlayerData.Query<PlayerData>("SELECt * FROM PlayerData WHERE ID=?", UID);
+
     }
 
 
