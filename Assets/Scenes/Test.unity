@@ -905,9 +905,9 @@ MonoBehaviour:
   pMove: {fileID: 2077994964}
   Pinteract: {fileID: 2077994965}
   BSpawn: {fileID: 156686894}
-  SS: {fileID: 0}
-  CS: {fileID: 0}
-  WS: {fileID: 0}
+  SS: {fileID: 1825710215}
+  CS: {fileID: 1939557610}
+  WS: {fileID: 1589458634}
   DBI: {fileID: 559702590}
 --- !u!4 &559702589
 Transform:

@@ -47,7 +47,6 @@ public class SQLiteInteractions : MonoBehaviour
     public void OnDestroy()
     {
         PM.UpdateValues();
-        SaveSpeed(PM.speed);
         if(database != null)
             database.Close();
         print("WERE DEAD");
@@ -66,6 +65,23 @@ public class SQLiteInteractions : MonoBehaviour
         return speed;
     }
 
+
+    public List<PlayerData> GetCurrentPlayerValues()
+    {
+        var values = PlayerData.Query<PlayerData>("SELECT * FROM PlayerData WHERE ID=?", CUID);
+        return values;
+    }
+
+    public void SavePlayerValues(float speed, float wait, int carry, int SL, int WL, int CL, float money)
+    {
+        PlayerData.Execute("UPDATE PlayerData SET Speed=? WHERE ID=?", speed, CUID);
+        PlayerData.Execute("UPDATE PlayerData SET WaitTime=? WHERE ID=?", wait, CUID);
+        PlayerData.Execute("UPDATE PlayerData SET CarryCapacity=? WHERE ID=?", carry, CUID);
+        PlayerData.Execute("UPDATE PlayerData SET SpeedLevel=? WHERE ID=?", SL, CUID);
+        PlayerData.Execute("UPDATE PlayerData SET WaitLevel=? WHERE ID=?", WL, CUID);
+        PlayerData.Execute("UPDATE PlayerData SET CarryLevel=? WHERE ID=?", CL, CUID);
+        PlayerData.Execute("UPDATE PlayerData SET Money=? WHERE ID=?", money, CUID);
+    }
     public int Letters()
     {
         int LN;
@@ -80,11 +96,6 @@ public class SQLiteInteractions : MonoBehaviour
 
         PN = load[0].ParcelNumber;
         return PN;
-    }
-
-    public void SaveSpeed(float speed)
-    {
-        database.Execute("UPDATE Test SET speed = ? WHERE Id = 1", speed);
     }
 
     public void NewLine()

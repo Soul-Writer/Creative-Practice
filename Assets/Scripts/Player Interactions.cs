@@ -16,6 +16,8 @@ public class PlayerInteractions : MonoBehaviour
     public int carryCapacity;
     public int carryCurrent;
     public float Money;
+    public int boxesPlaced;
+    public int day;
 
     public TMP_Text bank;
 
@@ -25,6 +27,7 @@ public class PlayerInteractions : MonoBehaviour
 
     void Start()
     {
+        boxesPlaced = 0;
         //sets base for hand location
         PickUpBase.position = pickUpPlace.position;
 
@@ -138,6 +141,8 @@ public class PlayerInteractions : MonoBehaviour
         {
             //calls function in box code
             box.addMoney(this);
+
+            boxesPlaced += 1;
 
             //removes the item from the player
             itemInHand.transform.parent = null;
