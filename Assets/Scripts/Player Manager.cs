@@ -11,18 +11,25 @@ public class PlayerManager : MonoBehaviour
     public int waitLevel;
     public PlayerMovement pMove;
     public PlayerInteractions Pinteract;
+    public CameraController cam;
     public BoxSpawning BSpawn;
     public Skill SS;
     public Skill CS;
     public Skill WS;
     public SQLiteInteractions DBI;
+    public SceneManuvering SM;
 
     public GameObject NextDayPrompt;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Pinteract.enabled = true;
+        cam.enabled = true;
+        pMove.enabled = true;
+        Pinteract.day = DBI.SendDayOver();
         NextDayPrompt.SetActive(false);
         var CurrentPlayerData = DBI.GetCurrentPlayerValues();
+
 
         pMove.speed = CurrentPlayerData[0].Speed;
         Pinteract.carryCapacity = CurrentPlayerData[0].CarryCapacity;
@@ -36,15 +43,26 @@ public class PlayerManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Pinteract.boxesPlaced == BSpawn.boxesToSpawn)
+        if (Pinteract.boxesPlaced == BSpawn.boxesTotal)
         {
             NextDayPrompt.SetActive(true);
+            Pinteract.enabled = false;
+            cam.enabled = false;
+            pMove.enabled = false;
+            Cursor.lockState = CursorLockMode.None;
         }
     }
 
     public void UpdateValues()
     {
         DBI.SavePlayerValues(pMove.speed, BSpawn.timeBetweenItems, Pinteract.carryCapacity, SS.level, WS.level, CS.level, Pinteract.Money);
+    }
+
+    public void MoveToNext()
+    {
+        DBI.IncreaseDayCount();
+        DBI.SaveDay();
+        SM.ToWinScreen();
     }
 
 

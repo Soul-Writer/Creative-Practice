@@ -1,9 +1,10 @@
-using UnityEngine;
-using System.IO;
 using SQLite;
 using System.Collections.Generic;
-using UnityEngine.UI;
+using System.IO;
 using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using static UnityEngine.UIElements.UxmlAttributeDescription;
 
 public class SQLiteInteractions : MonoBehaviour
 {
@@ -13,10 +14,11 @@ public class SQLiteInteractions : MonoBehaviour
     public SQLiteConnection DayData;
 
     public PlayerManager PM;
+    public SceneManuvering SM;
 
     [Header("Current Player Values")]
-    public int CUID;
-    public int CUDC;
+    public static int CUID;
+    public static int CUDC;
 
     public void Awake()
     {
@@ -58,6 +60,16 @@ public class SQLiteInteractions : MonoBehaviour
             DayData.Close();
     }
 
+    public void IncreaseDayCount()
+    {
+        CUDC += 1;
+    }
+
+    public int SendDayOver()
+    {
+        return CUDC;
+    }
+
     public float speedTest()
     {
         List<Test> values = database.Query<Test>("SELECT * FROM Test WHERE Id=1");
@@ -69,6 +81,7 @@ public class SQLiteInteractions : MonoBehaviour
     public List<PlayerData> GetCurrentPlayerValues()
     {
         var values = PlayerData.Query<PlayerData>("SELECT * FROM PlayerData WHERE ID=?", CUID);
+        CUDC = values[0].DayCount;
         return values;
     }
 
@@ -81,6 +94,11 @@ public class SQLiteInteractions : MonoBehaviour
         PlayerData.Execute("UPDATE PlayerData SET WaitLevel=? WHERE ID=?", WL, CUID);
         PlayerData.Execute("UPDATE PlayerData SET CarryLevel=? WHERE ID=?", CL, CUID);
         PlayerData.Execute("UPDATE PlayerData SET Money=? WHERE ID=?", money, CUID);
+    }
+
+    public void SaveDay()
+    {
+        PlayerData.Execute("UPDATE PlayerData SET DayCount=? WHERE ID=?", CUDC, CUID);
     }
     public int Letters()
     {
@@ -112,10 +130,13 @@ public class SQLiteInteractions : MonoBehaviour
         bool inUse = false; 
         inUse= PlayerCheck(text.text, inUse);
 
-        if(inUse == false)
+        if(inUse == true)
         {
-            List<PlayerData> grab = PlayerData.Query<PlayerData>("SELECT * FROM PlayerData WHERE Name=? ", text);
-            LoadPlayer(grab[0].ID);
+            List<PlayerData> grab = PlayerData.Query<PlayerData>("SELECT * FROM PlayerData WHERE Name=? ", text.text);
+            CUID = grab[0].ID;
+            CUDC = grab[0].DayCount;
+            GetComponent<MainMenu>().UpdateNameText(text.text);
+            GetComponent<MainMenu>().AccountReady();
         }
     }
 
@@ -170,8 +191,9 @@ public class SQLiteInteractions : MonoBehaviour
             var newplayer = new PlayerData
             {
                 Name = User,
+                Speed = 5,
                 DayCount = 1,
-                Money = 0,
+                Money = 500,
                 CarryCapacity = 1,
                 WaitTime = 3,
                 SpeedLevel = 0,
@@ -179,7 +201,17 @@ public class SQLiteInteractions : MonoBehaviour
                 WaitLevel = 0,
             };
             print("adding new player now!!!");
-            //PlayerData.Insert(newplayer);
+            PlayerData.Insert(newplayer);
+            var grab = PlayerData.Query<PlayerData>("SELECT * FROM PlayerData WHERE Name=?", User);
+            CUID = grab[0].ID;
+            CUDC = grab[0].DayCount;
+            GetComponent<MainMenu>().UpdateNameText(User);
+            GetComponent<MainMenu>().AccountReady();
+        }
+
+        else
+        {
+            GetComponent<MainMenu>().NameinUse();
         }
     }
 

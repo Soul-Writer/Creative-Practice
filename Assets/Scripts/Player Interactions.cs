@@ -27,6 +27,7 @@ public class PlayerInteractions : MonoBehaviour
 
     void Start()
     {
+        bank.text = Money.ToString();
         boxesPlaced = 0;
         //sets base for hand location
         PickUpBase.position = pickUpPlace.position;

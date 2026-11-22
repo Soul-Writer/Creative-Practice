@@ -21,6 +21,7 @@ public class BoxSpawning : MonoBehaviour
     public int LettersToSpawn;
     public int ParcelsToSpawn;
     public int boxesToSpawn;
+    public int boxesTotal;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
@@ -35,6 +36,7 @@ public class BoxSpawning : MonoBehaviour
         ParcelsToSpawn = ParcelTotal;
         LettersToSpawn = LetterTotal;
         boxesToSpawn = (LetterTotal + ParcelTotal);
+        boxesTotal = boxesToSpawn;
     }
 
     // Update is called once per frame

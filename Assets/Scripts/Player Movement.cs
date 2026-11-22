@@ -11,9 +11,12 @@ public class PlayerMovement : MonoBehaviour
     public LayerMask groundMask;
     public bool isGrounded;
     public float jumpHeight;
+
+    public Transform startPos;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        transform.position = startPos.position;
         controller = GetComponent<CharacterController>();
     }
 
