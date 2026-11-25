@@ -19,10 +19,13 @@ public class PlayerManager : MonoBehaviour
     public SQLiteInteractions DBI;
     public SceneManuvering SM;
 
+    public bool ended;
+
     public GameObject NextDayPrompt;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        ended = false;
         Pinteract.enabled = true;
         cam.enabled = true;
         pMove.enabled = true;
@@ -43,13 +46,9 @@ public class PlayerManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Pinteract.boxesPlaced == BSpawn.boxesTotal)
+        if (Pinteract.boxesPlaced == BSpawn.boxesTotal && ended == false)
         {
-            NextDayPrompt.SetActive(true);
-            Pinteract.enabled = false;
-            cam.enabled = false;
-            pMove.enabled = false;
-            Cursor.lockState = CursorLockMode.None;
+            EndUI();
         }
     }
 
@@ -60,9 +59,20 @@ public class PlayerManager : MonoBehaviour
 
     public void MoveToNext()
     {
-        DBI.IncreaseDayCount();
         DBI.SaveDay();
         SM.ToWinScreen();
+    }
+
+    public void EndUI()
+    {
+        DBI.IncreaseDayCount();
+        print(DBI.SendDayOver());
+        NextDayPrompt.SetActive(true);
+        Pinteract.enabled = false;
+        cam.enabled = false;
+        pMove.enabled = false;
+        Cursor.lockState = CursorLockMode.None;
+        ended = true;
     }
 
 

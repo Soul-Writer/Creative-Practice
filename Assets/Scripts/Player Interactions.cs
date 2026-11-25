@@ -27,7 +27,7 @@ public class PlayerInteractions : MonoBehaviour
 
     void Start()
     {
-        bank.text = Money.ToString();
+        bank.text = Money.ToString("F2");
         boxesPlaced = 0;
         //sets base for hand location
         PickUpBase.position = pickUpPlace.position;
@@ -203,7 +203,7 @@ public class PlayerInteractions : MonoBehaviour
     public void AddMoneyToBank()
     {
         //UI update to make currency text reflect money amount
-        bank.text = Money.ToString();
+        bank.text = Money.ToString("F2");
     }
 
 

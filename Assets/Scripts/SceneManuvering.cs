@@ -27,6 +27,6 @@ public class SceneManuvering : MonoBehaviour
 
     public void ToWinScreen()
     {
-        SceneManager.LoadSceneAsync("sign in");
+        SceneManager.LoadSceneAsync("middle");
     }
 }

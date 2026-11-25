@@ -193,7 +193,7 @@ public class SQLiteInteractions : MonoBehaviour
                 Name = User,
                 Speed = 5,
                 DayCount = 1,
-                Money = 500,
+                Money = 0,
                 CarryCapacity = 1,
                 WaitTime = 3,
                 SpeedLevel = 0,
