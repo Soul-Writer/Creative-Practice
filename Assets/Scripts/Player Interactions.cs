@@ -151,8 +151,6 @@ public class PlayerInteractions : MonoBehaviour
             //sets position to location they are looking at
             itemInHand.transform.position = place.transform.position;
 
-            //re enables collide
-            itemInHand.transform.GetComponent<Collider>().enabled = true;
 
             //lets box use gravity again
             itemInHand.GetComponent<Rigidbody>().useGravity = true;
