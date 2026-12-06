@@ -15,6 +15,7 @@ public class SceneManuvering : MonoBehaviour
         
     }
 
+    //function to load to different scenes 
     public void BacktoMain()
     {
         SceneManager.LoadSceneAsync("sign in");

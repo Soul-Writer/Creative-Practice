@@ -15,6 +15,7 @@ public class Box : MonoBehaviour
         
     }
 
+    //adds money based off of value is set
     public void addMoney(PlayerInteractions player)
     {
         player.Money += money;

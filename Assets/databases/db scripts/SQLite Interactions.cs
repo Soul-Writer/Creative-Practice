@@ -22,32 +22,40 @@ public class SQLiteInteractions : MonoBehaviour
 
     public void Awake()
     {
-        var path = Path.Combine(Application.dataPath,"Test.db");
+        //test file to try out different things with the database initially
+        var path = Path.Combine(Application.dataPath, "Test.db");
         print(path);
 
         database = new SQLiteConnection(path);
         database.CreateTable<Test>();
 
+        //establishes the location of the file and accesses it
+
         var PD = Path.Combine(Application.dataPath, "PlayerData.db");
         print(PD);
 
+        //creates the tables in the database file if they dont exist based off of the layouts in the API file
         PlayerData = new SQLiteConnection(PD);
         PlayerData.CreateTable<PlayerData>();
         PlayerData.CreateTable<DayData>();
 
+        //old path and table made before I knew to use the same file for relational queries
+
         var DD = Path.Combine(Application.dataPath, "DayData.db");
-        print (DD);
+        print(DD);
         DayData = new SQLiteConnection(DD);
         DayData.CreateTable<DayData>();
     }
 
     public void Start()
     {
-        speedTest();
+        // test function made to check if database queries worked initially
+        //speedTest();
     }
 
     public void OnDestroy()
     {
+        //closes file and saves values
         PM.UpdateValues();
         if(database != null)
             database.Close();
@@ -60,16 +68,19 @@ public class SQLiteInteractions : MonoBehaviour
             DayData.Close();
     }
 
+    //funtion to increase players day count
     public void IncreaseDayCount()
     {
         CUDC += 1;
     }
 
+    //function to send day count to other files
     public int SendDayOver()
     {
         return CUDC;
     }
 
+    //test function to return a value from the database, not used in game
     public float speedTest()
     {
         List<Test> values = database.Query<Test>("SELECT * FROM Test WHERE Id=1");
@@ -77,7 +88,7 @@ public class SQLiteInteractions : MonoBehaviour
         return speed;
     }
 
-
+    //sends player values over to files
     public List<PlayerData> GetCurrentPlayerValues()
     {
         var values = PlayerData.Query<PlayerData>("SELECT * FROM PlayerData WHERE ID=?", CUID);
@@ -85,6 +96,7 @@ public class SQLiteInteractions : MonoBehaviour
         return values;
     }
 
+    //saves values from current run
     public void SavePlayerValues(float speed, float wait, int carry, int SL, int WL, int CL, float money)
     {
         PlayerData.Execute("UPDATE PlayerData SET Speed=? WHERE ID=?", speed, CUID);
@@ -96,10 +108,13 @@ public class SQLiteInteractions : MonoBehaviour
         PlayerData.Execute("UPDATE PlayerData SET Money=? WHERE ID=?", money, CUID);
     }
 
+    //saves player day count
     public void SaveDay()
     {
         PlayerData.Execute("UPDATE PlayerData SET DayCount=? WHERE ID=?", CUDC, CUID);
     }
+
+    //sends number of letters to box spawner based off of day count, uses relation query
     public int Letters()
     {
         int LN;
@@ -107,6 +122,7 @@ public class SQLiteInteractions : MonoBehaviour
         LN = load[0].LetterNumber;
         return LN;
     }
+    //sends number of parcels to box spawner based off of day count, uses relation query
     public int Parcels()
     {
         int PN;
@@ -116,6 +132,7 @@ public class SQLiteInteractions : MonoBehaviour
         return PN;
     }
 
+    //test function to see how to create a new entry
     public void NewLine()
     {
         var newchara = new Test
@@ -125,6 +142,7 @@ public class SQLiteInteractions : MonoBehaviour
         database.Insert(newchara);
     }
 
+    //function to be called in input field
     public void SignIn(TMP_InputField text)
     {
         bool inUse = false; 
@@ -140,13 +158,14 @@ public class SQLiteInteractions : MonoBehaviour
         }
     }
 
+    //loads player based of of id number
     public void LoadPlayer(int UID)
     {
         List<PlayerData> currentPlayer = PlayerData.Query<PlayerData>("SELECt * FROM PlayerData WHERE ID=?", UID);
 
     }
 
-
+    //checks if a player exists and returns a bool
     public bool PlayerCheck(string text, bool isreal)
     {
         bool isName = false;
@@ -178,6 +197,7 @@ public class SQLiteInteractions : MonoBehaviour
         }
     }
 
+    //creates new player entry in database
     public void NewPlayer(TMP_InputField text)
     {
         bool doesntExist;

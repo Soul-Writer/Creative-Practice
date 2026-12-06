@@ -25,15 +25,18 @@ public class PlayerManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //sets initial vales
         ended = false;
         Pinteract.enabled = true;
         cam.enabled = true;
         pMove.enabled = true;
         Pinteract.day = DBI.SendDayOver();
         NextDayPrompt.SetActive(false);
+
+        //gets player values
         var CurrentPlayerData = DBI.GetCurrentPlayerValues();
 
-
+        //sets player values
         pMove.speed = CurrentPlayerData[0].Speed;
         Pinteract.carryCapacity = CurrentPlayerData[0].CarryCapacity;
         BSpawn.timeBetweenItems = CurrentPlayerData[0].WaitTime;
@@ -46,23 +49,27 @@ public class PlayerManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //checks if the player has placed all boxes in scene
         if (Pinteract.boxesPlaced == BSpawn.boxesTotal && ended == false)
         {
             EndUI();
         }
     }
 
+    //sends player values to be updated in the data table
     public void UpdateValues()
     {
         DBI.SavePlayerValues(pMove.speed, BSpawn.timeBetweenItems, Pinteract.carryCapacity, SS.level, WS.level, CS.level, Pinteract.Money);
     }
 
+    //moves ot next scene
     public void MoveToNext()
     {
         DBI.SaveDay();
         SM.ToWinScreen();
     }
 
+    //enables end UI
     public void EndUI()
     {
         DBI.IncreaseDayCount();

@@ -30,6 +30,7 @@ public class BoxSpawning : MonoBehaviour
     }
     void Start()
     {
+        //sets values
         ParcelTotal = databases.Parcels();
         LetterTotal = databases.Letters();
         canSpawn = true;
@@ -42,6 +43,7 @@ public class BoxSpawning : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //spawns boxes if there are boxes left
         if(boxesToSpawn > 0)
         {
             if (canSpawn == true)
@@ -53,6 +55,7 @@ public class BoxSpawning : MonoBehaviour
         }
     }
 
+    //spawns random box and removes it from the total
     public void genBox()
     {
         if (ParcelsToSpawn > 0 && LettersToSpawn > 0)
@@ -88,6 +91,7 @@ public class BoxSpawning : MonoBehaviour
         
     }
 
+    //spanws randomised box, and waits to spawn next
     public IEnumerator SpawnIn()
     {
         Instantiate(objecttoLoad, placeToLoad.position, placeToLoad.rotation);

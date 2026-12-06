@@ -12,6 +12,7 @@ public class Review : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //review page - sets player values to text assets on screen
         var player = Database.GetCurrentPlayerValues();
 
         PName.text += player[0].Name;

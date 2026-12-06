@@ -16,6 +16,7 @@ public class PlayerMovement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //sets start position and gets character controller
         transform.position = startPos.position;
         controller = GetComponent<CharacterController>();
     }
@@ -23,20 +24,26 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //checks if the player is grounded
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
 
+        //applys gravity to player
         if (isGrounded && velocity.y < 0)
         {
             velocity.y = -2f;
         }
 
+        //jump
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             velocity.y = jumpHeight;
         }
+
+        //inputs
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");
 
+        //moves player
         Vector3 move = transform.right * x + transform.forward * z;
         controller.Move(move * speed * Time.deltaTime);
 
